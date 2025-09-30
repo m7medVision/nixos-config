@@ -41,6 +41,7 @@
       btop
       fastfetch
       tailscale
+      home-manager
     ];
 
     # Don't touch this

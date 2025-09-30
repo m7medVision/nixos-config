@@ -50,6 +50,16 @@ in {
       enable = true;
       resyncTimer = "10m";
     };
+    libinput.enable = true;
+    dbus = {
+      enable = true;
+      implementation = "broker";
+      packages = with pkgs; [gcr gnome-settings-daemon];
+    };
+    gvfs.enable = true;
+    upower.enable = true;
+    power-profiles-daemon.enable = true;
+    udisks2.enable = true;
   };
   console.keyMap = keyboardLayout;
 
@@ -62,19 +72,7 @@ in {
     BROWSER = "zen-beta";
   };
 
-  services.libinput.enable = true;
   programs.dconf.enable = true;
-  services = {
-    dbus = {
-      enable = true;
-      implementation = "broker";
-      packages = with pkgs; [gcr gnome-settings-daemon];
-    };
-    gvfs.enable = true;
-    upower.enable = true;
-    power-profiles-daemon.enable = true;
-    udisks2.enable = true;
-  };
 
   # enable zsh autocompletion for system packages (systemd, etc)
   environment.pathsToLink = ["/share/zsh"];
