@@ -74,6 +74,9 @@
       wofi
 
 
+      # Social
+      telegram-desktop
+
 
 
       # Backup
