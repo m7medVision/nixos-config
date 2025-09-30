@@ -1,5 +1,5 @@
 # Fonts configuration for NixOS
-{pkgs, ...}: {
+{pkgs, inputs, ...}: {
   fonts = {
     packages = with pkgs; [
       roboto
@@ -19,6 +19,8 @@
       nerd-fonts.meslo-lg
       openmoji-color
       twemoji-color-font
+      # Apple SF Arabic (from apple-fonts flake)
+      inputs.apple-fonts.packages.${pkgs.system}.sf-arabic
     ];
 
     enableDefaultPackages = false;
