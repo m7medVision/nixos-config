@@ -34,7 +34,7 @@
         then
           pkgs.fetchurl {
             url = "https://raw.githubusercontent.com/anotherhadi/awesome-wallpapers/refs/heads/main/app/static/wallpapers/cat-watching-the-star_pixelart_purple_animated.gif";
-            sha256 = "";
+            sha256 = "sha256-qySDskjmFYt+ncslpbz0BfXiWm4hmFf5GPWF2NlTVB8=";
           }
         else "${toString config.stylix.image}";
     };
