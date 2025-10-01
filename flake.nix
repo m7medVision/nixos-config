@@ -27,7 +27,9 @@
     };
   };
 
-  outputs = inputs @ {nixpkgs, ...}: {
+  outputs = inputs @ {nixpkgs, ...}: let
+    system = "x86_64-linux";
+  in {
     nixosConfigurations = {
       mohammed =
         nixpkgs.lib.nixosSystem {
@@ -44,6 +46,15 @@
           ];
         };
 
+    };
+
+    homeConfigurations = {
+      mohammed = inputs.home-manager.lib.homeManagerConfiguration {
+        pkgs = inputs.nixpkgs.legacyPackages.${system};
+        modules = [
+          ./hosts/laptop/home.nix
+        ];
+      };
     };
   };
 }
