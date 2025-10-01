@@ -1,15 +1,12 @@
 { config, pkgs, ... }:
 {
-  options.stylix.enable = mkEnableOption "Enable stylix compatibility";
-
   config = {
     stylix = {
-      enable = true;
       fonts = {
         serif = {
           name = "Noto Serif";
           family = "Noto Serif";
-          sizes = { desktop = 12; }; 
+          sizes = { desktop = 12; };
         };
         sansSerif = "Noto Sans";
         sizes = { desktop = 12; };
