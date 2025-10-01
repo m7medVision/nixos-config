@@ -58,6 +58,7 @@
               inherit inputs;
             };
           }
+          ./hosts/laptop/home-stylix-compat.nix
           inputs.stylix.nixosModules.stylix
           ./hosts/laptop/home.nix
         ];
