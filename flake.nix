@@ -52,16 +52,24 @@
       mohammed = inputs.home-manager.lib.homeManagerConfiguration {
         pkgs = inputs.nixpkgs.legacyPackages.${system};
         modules = [
-          {
+            {
+            nixpkgs.config.allowUnfree = true;
             nixpkgs.overlays = [];
             _module.args = {
               inherit inputs;
+              pkgs = inputs.nixpkgs.lib.mkDefault inputs.nixpkgs.legacyPackages.${system};
             };
           }
           ./hosts/laptop/home-stylix-compat.nix
-          inputs.stylix.nixosModules.stylix
           ./hosts/laptop/home.nix
         ];
+      };
+    };
+
+    apps.${system} = {
+      home-manager = {
+        type = "app";
+        program = "${inputs.home-manager.packages.${system}.home-manager}/bin/home-manager";
       };
     };
   };

@@ -4,9 +4,10 @@
   lib,
   ...
 }: let
-  accent = "#" + config.lib.stylix.colors.base0D;
-  foreground = "#" + config.lib.stylix.colors.base05;
-  muted = "#" + config.lib.stylix.colors.base03;
+  s = if builtins.hasAttr "stylix" config then config.stylix else config.lib.stylix;
+  accent = "#" + s.colors.base0D;
+  foreground = "#" + s.colors.base05;
+  muted = "#" + s.colors.base03;
 in {
   programs.fzf = {
     enable = true;
