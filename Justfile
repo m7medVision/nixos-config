@@ -6,7 +6,7 @@ home-switch:
 
 # Switch NixOS configuration
 nixos-switch:
-    sudo nixos-rebuild switch --flake .#laptop
+    sudo nixos-rebuild switch --flake .#mohammed
 
 # Update flake inputs
 update:

@@ -4,8 +4,8 @@
   lib,
   ...
 }: let
-  accent = "#${config.lib.stylix.colors.base0D}";
-  background-alt = "#${config.lib.stylix.colors.base01}";
+  accent = "#89b4fa";
+  background-alt = "#313244";
 in {
   programs.starship = {
     enable = true;

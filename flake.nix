@@ -31,28 +31,24 @@
     system = "x86_64-linux";
   in {
     nixosConfigurations = {
-      mohammed =
-        nixpkgs.lib.nixosSystem {
-          modules = [
-            {
-              nixpkgs.overlays = [];
-              _module.args = {
-                inherit inputs;
-              };
-            }
-            inputs.home-manager.nixosModules.home-manager
-            inputs.stylix.nixosModules.stylix
-            ./hosts/laptop/configuration.nix
-          ];
-        };
-
+      mohammed = nixpkgs.lib.nixosSystem {
+        modules = [
+          {
+            nixpkgs.overlays = [];
+            _module.args = { inherit inputs; };
+          }
+          inputs.home-manager.nixosModules.home-manager
+          inputs.stylix.nixosModules.stylix
+          ./hosts/laptop/configuration.nix
+        ];
+      };
     };
 
     homeConfigurations = {
       mohammed = inputs.home-manager.lib.homeManagerConfiguration {
         pkgs = inputs.nixpkgs.legacyPackages.${system};
         modules = [
-            {
+          {
             nixpkgs.config.allowUnfree = true;
             nixpkgs.overlays = [];
             _module.args = {
@@ -66,11 +62,9 @@
       };
     };
 
-    apps.${system} = {
-      home-manager = {
-        type = "app";
-        program = "${inputs.home-manager.packages.${system}.home-manager}/bin/home-manager";
-      };
+    apps.${system}.home-manager = {
+      type = "app";
+      program = "${inputs.home-manager.packages.${system}.home-manager}/bin/home-manager";
     };
   };
 }

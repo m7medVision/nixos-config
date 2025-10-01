@@ -1,8 +1,8 @@
 # Hyprlock is a lockscreen for Hyprland
 { config, lib, ... }:
 let
-  foreground = "rgba(${config.theme.textColorOnWallpaper}ee)";
-  font = config.stylix.fonts.serif.name;
+  foreground = "rgba(255, 255, 255, 0.9)";
+  font = "Noto Sans";
 in {
   programs.hyprlock = {
     enable = true;

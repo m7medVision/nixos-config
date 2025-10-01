@@ -19,9 +19,7 @@
      keyboardLayout = "us";
 
     location = "Muscat";
-    timeZone = "Asia/Muscat"; 
-
-
+    timeZone = "Asia/Muscat";
     defaultLocale = "en_US.UTF-8";
     extraLocale = "ar_OM.UTF-8";
 

@@ -1,2 +1,3 @@
-# Import all fetch scripts
-{imports = [./neofetch ./nerdfetch];}
+{pkgs, ...}: {
+  home.packages = with pkgs; [neofetch];
+}

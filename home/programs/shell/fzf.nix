@@ -3,22 +3,17 @@
   config,
   lib,
   ...
-}: let
-  s = if builtins.hasAttr "stylix" config then config.stylix else config.lib.stylix;
-  accent = "#" + s.colors.base0D;
-  foreground = "#" + s.colors.base05;
-  muted = "#" + s.colors.base03;
-in {
+}: {
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
-    colors = lib.mkForce {
-      "fg+" = accent;
+    colors = {
+      "fg+" = "#89b4fa";
       "bg+" = "-1";
-      "fg" = foreground;
+      "fg" = "#cdd6f4";
       "bg" = "-1";
-      "prompt" = muted;
-      "pointer" = accent;
+      "prompt" = "#6c7086";
+      "pointer" = "#89b4fa";
     };
     defaultOptions = [
       "--margin=1"

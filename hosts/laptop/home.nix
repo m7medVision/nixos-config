@@ -71,6 +71,7 @@
       brightnessctl
       playerctl
       wofi
+      uv
 
 
       # Social

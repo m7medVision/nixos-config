@@ -19,7 +19,6 @@ in {
   ];
   nixpkgs.config = {
     allowUnfree = true;
-    allowBroken = true;
   };
   nix = {
     nixPath = ["nixpkgs=${inputs.nixpkgs}"];
@@ -28,11 +27,10 @@ in {
       warn-dirty = false
     '';
     settings = {
-      download-buffer-size = 262144000; # 250 MB (250 * 1024 * 1024)
+      download-buffer-size = "262144000";
       auto-optimise-store = true;
       experimental-features = ["nix-command" "flakes"];
       substituters = [
-        # high priority since it's almost always used
         "https://cache.nixos.org?priority=10"
         "https://hyprland.cachix.org"
         "https://nix-community.cachix.org"

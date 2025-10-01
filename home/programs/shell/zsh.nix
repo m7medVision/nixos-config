@@ -39,8 +39,6 @@ in {
       vi = "nvim";
       v = "nvim";
       c = "clear";
-      clera = "clear";
-      celar = "clear";
       e = "exit";
       cd = "z";
       ls = "eza --icons=always --no-quotes";
@@ -60,7 +58,6 @@ in {
 
       nix-shell = "nix-shell --command zsh";
 
-      # git
       g = "lazygit";
       ga = "git add";
       gc = "git commit";
@@ -74,7 +71,6 @@ in {
       gbr = "git branch";
       grs = "git reset HEAD~1";
       grh = "git reset --hard HEAD~1";
-
       gaa = "git add .";
       gcm = "git commit -m";
     };
