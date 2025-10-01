@@ -52,6 +52,12 @@
       mohammed = inputs.home-manager.lib.homeManagerConfiguration {
         pkgs = inputs.nixpkgs.legacyPackages.${system};
         modules = [
+          {
+            nixpkgs.overlays = [];
+            _module.args = {
+              inherit inputs;
+            };
+          }
           inputs.stylix.nixosModules.stylix
           ./hosts/laptop/home.nix
         ];
