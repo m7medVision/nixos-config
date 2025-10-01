@@ -52,6 +52,7 @@
       mohammed = inputs.home-manager.lib.homeManagerConfiguration {
         pkgs = inputs.nixpkgs.legacyPackages.${system};
         modules = [
+          inputs.stylix.nixosModules.stylix
           ./hosts/laptop/home.nix
         ];
       };
