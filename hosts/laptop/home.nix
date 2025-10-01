@@ -51,7 +51,6 @@
 
 
       # Dev
-      go
       bun
       nodejs
       python3
