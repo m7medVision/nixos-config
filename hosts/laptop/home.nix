@@ -70,7 +70,6 @@
       pamixer
       brightnessctl
       playerctl
-      networkmanager
       wofi
 
 
