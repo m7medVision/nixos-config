@@ -17,7 +17,7 @@ let
       base05 = "ebdbb2";
       base0D = "458588";
     };
-    image = "cat-watching-the-star_pixelart_purple_static.png";
+    image = ../../../wallpapers/linuxbg.png;
   };
 in
 {
@@ -32,5 +32,9 @@ in
     lib = {
       stylix = lib.mkForce defaultStylix;
     };
+    
+    # Enable stylix for home-manager
+    stylix.enable = true;
+    stylix.homeManagerIntegration.autoImport = true;
   };
 }

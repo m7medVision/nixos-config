@@ -80,8 +80,6 @@ in {
         "/usr/lib/polkit-kde-authentication-agent-1"
         "dunst"
         "waybar"
-        "swww-daemon"
-        "swww img /home/mohammed/Pictures/bg.jpg --transition-fps 255 --transition-type outer --transition-duration 0.8"
         "wl-paste --type text --watch cliphist store"
         "wl-paste --type image --watch cliphist store"
         "hypridle"

@@ -29,29 +29,29 @@
       allow_remote_control = "yes";
       listen_on = "unix:/tmp/mykitty";
       
-      # Gruvbox Dark colors
-      foreground = "#ebdbb2";
-      background = "#282828";
-      color0 = "#282828";
-      color1 = "#cc241d";
-      color2 = "#98971a";
-      color3 = "#d79921";
-      color4 = "#458588";
-      color5 = "#b16286";
-      color6 = "#689d6a";
-      color7 = "#a89984";
-      color8 = "#928374";
-      color9 = "#fb4934";
-      color10 = "#b8bb26";
-      color11 = "#fabd2f";
-      color12 = "#83a598";
-      color13 = "#d3869b";
-      color14 = "#8ec07c";
-      color15 = "#ebdbb2";
-      selection_background = "#3c3836";
-      selection_foreground = "#ebdbb2";
-      cursor = "#ebdbb2";
-      cursor_text_color = "#282828";
+      # Blue color scheme
+      foreground = "#e0e0e0";
+      background = "#1a1a2e";
+      color0 = "#1a1a2e";
+      color1 = "#ff6b6b";
+      color2 = "#4ecdc4";
+      color3 = "#45b7d1";
+      color4 = "#5e9cff";
+      color5 = "#c77dff";
+      color6 = "#7209b7";
+      color7 = "#e0e0e0";
+      color8 = "#666666";
+      color9 = "#ff8787";
+      color10 = "#6ee7df";
+      color11 = "#6ec9e8";
+      color12 = "#7eb3ff";
+      color13 = "#d8a9ff";
+      color14 = "#9d4edd";
+      color15 = "#ffffff";
+      selection_background = "#5e9cff";
+      selection_foreground = "#ffffff";
+      cursor = "#5e9cff";
+      cursor_text_color = "#1a1a2e";
     };
   };
 
