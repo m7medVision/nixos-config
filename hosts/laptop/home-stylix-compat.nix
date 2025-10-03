@@ -28,13 +28,12 @@ in
   };
 
   config = {
-    stylix = lib.mkDefault defaultStylix;
+    stylix = lib.mkDefault (defaultStylix // {
+      enable = true;
+      homeManagerIntegration.autoImport = true;
+    });
     lib = {
       stylix = lib.mkForce defaultStylix;
     };
-    
-    # Enable stylix for home-manager
-    stylix.enable = true;
-    stylix.homeManagerIntegration.autoImport = true;
   };
 }
