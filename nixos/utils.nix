@@ -98,6 +98,7 @@ in {
     vim
     go
     comma
+    burpsuite
   ];
 
   xdg.portal = {
