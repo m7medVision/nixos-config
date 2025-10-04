@@ -2,26 +2,30 @@
   pkgs,
   config,
   inputs,
+  lib,
   ...
 }: {
+  home.enableNixpkgsReleaseCheck = false;
+
+
   imports = [
-    # Mostly user-specific configuration
     ./variables.nix
+    ../../themes/gruvbox.nix
 
     # Programs
     ../../home/programs/kitty
+    ../../home/programs/fuzzel
     ../../home/programs/shell
     ../../home/programs/fetch
     ../../home/programs/git
     ../../home/programs/git/signing.nix
     ../../home/programs/lazygit
     ../../home/programs/tailscale
-    ../../home/programs/wofi
 
     # Scripts
-    ../../home/scripts # All scripts
+    ../../home/scripts
 
-    # System (Desktop environment like stuff)
+    # System configuration
     ../../home/programs/waybar
     ../../home/system/hyprland
     ../../home/system/hyprlock
@@ -29,68 +33,140 @@
     ../../home/system/zathura
     ../../home/system/mime
     ../../home/system/udiskie
-    # ../../home/system/hypridle
-
   ];
 
+  # Home configuration
   home = {
     inherit (config.var) username;
-    homeDirectory = "/home/" + config.var.username;
+    homeDirectory = "/home/${config.var.username}";
 
     packages = with pkgs; [
-      # Apps
-      bitwarden # Password manager
-      vlc # Video player
-      blanket # White-noise app
-      obsidian # Note taking app
-      planify # Todolists
-      gnome-clocks # Clocks app
-      mpv # Video player
-      brave # Web browser
-      nwg-displays # Display management
+      # Applications
+      bitwarden
+      mpv
+      blanket
+      obsidian
+      planify
+      gnome-clocks
+      brave
+      nwg-displays
 
-
-      # Dev
+      # Development tools
       go
       bun
-      nodejs
-      python3
+      nodejs_22
+      python312
       neovim
       jq
       just
       air
       duckdb
-      opencode
       github-cli
+      claude-code
 
-      # Utils
+      # System utilities
       zip
       unzip
       fastfetch
       pamixer
       brightnessctl
       playerctl
-      wofi
       uv
+      dunst
 
-
-      # Social
+      # Communication
       telegram-desktop
 
-
-
-      # Backup
+      # Development environment
       vscode
     ];
 
+    # External configuration
     file.".config/nvim" = {
       source = ../../home/.config/nvim;
       recursive = true;
     };
 
-    # Don't touch this
+    # State version
     stateVersion = "25.05";
   };
 
-  programs.home-manager.enable = true;
+  # Home Manager
+  programs = {
+    home-manager.enable = true;
+
+
+    bash = {
+      enable = true;
+      initExtra = ''
+        # NixOS rebuild aliases
+        alias rebuild="sudo nixos-rebuild switch --flake ${config.var.configDirectory}#nixos"
+        alias test="sudo nixos-rebuild test --flake ${config.var.configDirectory}#nixos"
+        alias hm-switch="home-manager switch --flake ${config.var.configDirectory}#mohammed"
+        alias hm-build="home-manager build --flake ${config.var.configDirectory}#mohammed"
+        alias gc="sudo nix-collect-garbage -d"
+      '';
+    };
+
+    # Enable direnv for development
+    direnv = {
+      enable = true;
+      enableBashIntegration = true;
+      nix-direnv.enable = true;
+    };
+  };
+
+  # Session variables
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    BROWSER = "brave";
+    TERMINAL = "kitty";
+    XDG_CACHE_HOME = "$HOME/.cache";
+    XDG_CONFIG_HOME = "$HOME/.config";
+    XDG_DATA_HOME = "$HOME/.local/share";
+    XDG_STATE_HOME = "$HOME/.local/state";
+  };
+
+  # User services
+  systemd.user = {
+    services = {
+      # Auto-cleanup for development directories
+      cleanup-dev = {
+        Unit = {
+          Description = "Cleanup development directories";
+          After = "graphical-session.target";
+        };
+        Service = {
+          Type = "oneshot";
+          ExecStart = "${pkgs.findutils}/bin/find ${config.home.homeDirectory}/dev -type d -empty -delete";
+        };
+      };
+
+      # Dunst notification service
+      dunst = {
+        Unit = {
+          Description = "Dunst notification daemon";
+          PartOf = ["graphical-session.target"];
+        };
+        Service = {
+          ExecStart = "${pkgs.dunst}/bin/dunst";
+          Restart = "on-failure";
+        };
+        Install.WantedBy = ["graphical-session.target"];
+      };
+    };
+
+    timers = {
+      cleanup-dev = {
+        Unit = {
+          Description = "Run cleanup-dev weekly";
+        };
+        Timer = {
+          OnCalendar = "weekly";
+          Persistent = true;
+        };
+        Install.WantedBy = ["timers.target"];
+      };
+    };
+  };
 }

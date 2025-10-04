@@ -1,5 +1,5 @@
 # Kitty is a fast, featureful, GPU based terminal emulator
-{
+{ config, lib, ... }: {
   programs.kitty = {
     enable = true;
     keybindings = {
@@ -28,31 +28,7 @@
       open_url_with = "default";
       allow_remote_control = "yes";
       listen_on = "unix:/tmp/mykitty";
-      
-      # Blue color scheme
-      foreground = "#e0e0e0";
-      background = "#1a1a2e";
-      color0 = "#1a1a2e";
-      color1 = "#ff6b6b";
-      color2 = "#4ecdc4";
-      color3 = "#45b7d1";
-      color4 = "#5e9cff";
-      color5 = "#c77dff";
-      color6 = "#7209b7";
-      color7 = "#e0e0e0";
-      color8 = "#666666";
-      color9 = "#ff8787";
-      color10 = "#6ee7df";
-      color11 = "#6ec9e8";
-      color12 = "#7eb3ff";
-      color13 = "#d8a9ff";
-      color14 = "#9d4edd";
-      color15 = "#ffffff";
-      selection_background = "#5e9cff";
-      selection_foreground = "#ffffff";
-      cursor = "#5e9cff";
-      cursor_text_color = "#1a1a2e";
-    };
+    } // config.theme.colors.kittyColors config.theme.colors;
   };
 
   xdg.configFile = {

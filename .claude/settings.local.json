@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nix flake check:*)",
+      "Bash(just:*)",
+      "Bash(nix flake show:*)",
+      "Bash(nix-instantiate:*)",
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__get-library-docs",
+      "Bash(nix search:*)",
+      "Bash(nix flake metadata:*)",
+      "Bash(nix flake update:*)",
+      "Read(//nix/store/**)",
+      "Bash(xargs:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

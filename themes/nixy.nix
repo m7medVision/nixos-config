@@ -4,6 +4,11 @@
   config,
   ...
 }: {
+  imports = [
+    ../../lib/colors.nix
+    ../../lib/theme-utils.nix
+  ];
+  
   options.theme = lib.mkOption {
     type = lib.types.attrs;
     default = {

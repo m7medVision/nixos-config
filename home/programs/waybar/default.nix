@@ -246,38 +246,38 @@ in {
       }
 
       window#waybar {
-        background: rgba(40, 40, 40, 0);
-        color: #ebdbb2;
+        background: rgba(${config.theme.colors.hexToRgb config.theme.colors.semantic.background}, 0);
+        color: ${config.theme.colors.semantic.foreground};
       }
 
       #workspaces button {
         padding: 5px;
-        color: #928374;
+        color: ${config.theme.colors.gruvbox.faded_green};
         margin-right: 5px;
       }
 
       #workspaces button.active {
-        color: #ebdbb2;
-        background: #504945;
-        border-radius: 10px;
+        color: ${config.theme.colors.semantic.foreground};
+        background: ${config.theme.colors.gruvbox.dark2};
+        border-radius: 17px;
       }
 
       #workspaces button.focused {
-        color: #ebdbb2;
-        background: #504945;
-        border-radius: 10px;
+        color: ${config.theme.colors.semantic.foreground};
+        background: ${config.theme.colors.gruvbox.dark2};
+        border-radius: 17px;
       }
 
       #workspaces button.urgent {
-        color: #282828;
-        background: #fb4934;
-        border-radius: 10px;
+        color: ${config.theme.colors.semantic.background};
+        background: ${config.theme.colors.semantic.error};
+        border-radius: 17px;
       }
 
       #workspaces button:hover {
-        background: #ebdbb2;
-        color: #282828;
-        border-radius: 10px;
+        background: ${config.theme.colors.semantic.foreground};
+        color: ${config.theme.colors.semantic.background};
+        border-radius: 17px;
       }
 
       #window,
@@ -288,59 +288,59 @@ in {
       #workspaces,
       #tray,
       #backlight {
-        background: #282828;
+        background: ${config.theme.colors.semantic.background};
         padding: 0px 10px;
         margin: 3px 0px;
         margin-top: 5px;
       }
 
       #workspaces {
-        border-radius: 10px;
+        border-radius: 17px;
         margin-left: 10px;
         padding-right: 0px;
         padding-left: 5px;
       }
 
       #window {
-        border-radius: 10px;
+        border-radius: 17px;
         margin-left: 60px;
         margin-right: 60px;
       }
 
       #tray {
-        border-radius: 10px;
+        border-radius: 17px;
         margin-right: 10px;
       }
 
       #custom-weather {
         margin-left: 10px;
-        border-radius: 10px 0px 0px 10px;
-        background-color: #282828;
-        color: #ebdbb2;
+        border-radius: 17px 0px 0px 17px;
+        background-color: ${config.theme.colors.semantic.background};
+        color: ${config.theme.colors.semantic.foreground};
         padding: 0px 10px;
         margin-top: 5px;
         margin-bottom: 3px;
       }
 
       #clock {
-        color: #ebdbb2;
-        border-radius: 0px 10px 10px 0px;
+        color: ${config.theme.colors.semantic.foreground};
+        border-radius: 0px 17px 17px 0px;
       }
 
       #custom-praytime {
         padding: 0px 10px;
         margin: 3px 0px;
         margin-top: 5px;
-        border-radius: 10px;
-        background-color: #282828;
-        color: #ebdbb2;
+        border-radius: 17px;
+        background-color: ${config.theme.colors.semantic.background};
+        color: ${config.theme.colors.semantic.foreground};
         font-family: Amiri, serif;
         font-size: 15px;
       }
 
       tooltip {
-        background-color: #282828;
-        color: #ebdbb2;
+        background-color: ${config.theme.colors.semantic.background};
+        color: ${config.theme.colors.semantic.foreground};
         border-radius: 8px;
         padding: 5px;
         font-family: Amiri, serif;
@@ -348,27 +348,27 @@ in {
       }
 
       #network {
-        color: #ebdbb2;
-        border-radius: 10px 0px 0px 10px;
+        color: ${config.theme.colors.semantic.foreground};
+        border-radius: 17px 0px 0px 17px;
       }
 
       #battery {
-        color: #ebdbb2;
-        border-radius: 0px 10px 10px 0px;
+        color: ${config.theme.colors.semantic.foreground};
+        border-radius: 0px 17px 17px 0px;
         margin-right: 5px;
       }
 
       #backlight {
-        border-radius: 10px 0px 0px 10px;
+        border-radius: 17px 0px 0px 17px;
       }
 
       #pulseaudio {
-        color: #ebdbb2;
+        color: ${config.theme.colors.semantic.foreground};
       }
 
       #pulseaudio.microphone {
-        color: #ebdbb2;
-        border-radius: 0px 10px 10px 0px;
+        color: ${config.theme.colors.semantic.foreground};
+        border-radius: 0px 17px 17px 0px;
         margin-right: 5px;
       }
 
@@ -377,22 +377,22 @@ in {
         margin: 3px 0px;
         margin-top: 5px;
         margin-right: 10px;
-        border-radius: 10px;
+        border-radius: 17px;
       }
 
       #custom-pomodoro.idle {
-        background-color: #282828;
-        color: #ebdbb2;
+        background-color: ${config.theme.colors.semantic.background};
+        color: ${config.theme.colors.semantic.foreground};
       }
 
       #custom-pomodoro.work {
-        background-color: #eba0ac;
-        color: #11111b;
+        background-color: ${config.theme.colors.semantic.error};
+        color: ${config.theme.colors.semantic.background};
       }
 
       #custom-pomodoro.break {
-        background-color: #a6e3a1;
-        color: #11111b;
+        background-color: ${config.theme.colors.semantic.success};
+        color: ${config.theme.colors.semantic.background};
       }
     '';
   };

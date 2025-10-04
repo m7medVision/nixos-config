@@ -1,9 +1,5 @@
 {
-  # https://github.com/anotherhadi/nixy
-  description = ''
-    Nixy simplifies and unifies the Hyprland ecosystem with a modular, easily customizable setup.
-    It provides a structured way to manage your system configuration and dotfiles with minimal effort.
-  '';
+  description = "Nixy - Unified Hyprland Ecosystem Configuration";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -14,57 +10,124 @@
     apple-fonts.url = "github:Lyndeno/apple-fonts.nix";
     sops-nix.url = "github:Mic92/sops-nix";
     nixarr.url = "github:rasmus-kirk/nixarr";
-
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     eleakxir.url = "github:anotherhadi/eleakxir";
     split-monitor-workspaces = {
       url = "github:Duckonaut/split-monitor-workspaces";
       inputs.hyprland.follows = "hyprland";
     };
-  };
 
-  outputs = inputs @ {nixpkgs, ...}: let
-    system = "x86_64-linux";
-  in {
-    nixosConfigurations = {
-      mohammed = nixpkgs.lib.nixosSystem {
-        modules = [
-          {
-            nixpkgs.overlays = [];
-            _module.args = { inherit inputs; };
-          }
-          inputs.home-manager.nixosModules.home-manager
-          inputs.stylix.nixosModules.stylix
-          ./hosts/laptop/configuration.nix
-        ];
-      };
-    };
-
-    homeConfigurations = {
-      mohammed = inputs.home-manager.lib.homeManagerConfiguration {
-        pkgs = inputs.nixpkgs.legacyPackages.${system};
-        modules = [
-          {
-            nixpkgs.config.allowUnfree = true;
-            nixpkgs.overlays = [];
-            _module.args = {
-              inherit inputs;
-              pkgs = inputs.nixpkgs.lib.mkDefault inputs.nixpkgs.legacyPackages.${system};
-            };
-          }
-          ./hosts/laptop/home-stylix-compat.nix
-          ./hosts/laptop/home.nix
-        ];
-      };
-    };
-
-    apps.${system}.home-manager = {
-      type = "app";
-      program = "${inputs.home-manager.packages.${system}.home-manager}/bin/home-manager";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-25.05";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
     };
   };
+
+  outputs =
+    inputs @ {
+      nixpkgs,
+      nixpkgs-stable,
+      home-manager,
+      stylix,
+      ...
+    }:
+    let
+      system = "x86_64-linux";
+      lib = nixpkgs-stable.lib;
+
+      # Helper function to generate system configurations
+      mkSystem = hostname: extraModules:
+        nixpkgs-stable.lib.nixosSystem {
+          inherit system;
+          modules = [
+            {
+              nixpkgs.config.allowUnfree = true;
+              _module.args = { inherit inputs; };
+            }
+            home-manager.nixosModules.home-manager
+            stylix.nixosModules.stylix
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = { inherit inputs; };
+                users.mohammed = import ./hosts/${hostname}/home.nix;
+              };
+            }
+            ./hosts/${hostname}/configuration.nix
+          ] ++ extraModules;
+        };
+
+      # Helper function to generate home configurations (standalone)
+      mkHome = hostname: extraModules:
+        home-manager.lib.homeManagerConfiguration {
+          pkgs = inputs.nixpkgs-stable.legacyPackages.${system};
+          extraSpecialArgs = { inherit inputs; };
+          modules = [
+            {
+              nixpkgs.config.allowUnfree = true;
+              home = {
+                username = "mohammed";
+                homeDirectory = "/home/mohammed";
+                stateVersion = "25.05";
+              };
+            }
+            ./hosts/${hostname}/home.nix
+          ] ++ extraModules;
+        };
+
+    in {
+      # System configurations
+      nixosConfigurations = {
+        nixos = mkSystem "laptop" [
+          ./profiles/system-optimizations
+        ];
+      };
+
+      # Home Manager configurations
+      homeConfigurations = {
+        mohammed = mkHome "laptop" [
+          ./profiles/home-optimizations
+        ];
+      };
+
+      # Development utilities
+      devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShell {
+        buildInputs = with nixpkgs.legacyPackages.${system}; [
+          nil
+          nixfmt-rfc-style
+          statix
+          deadnix
+        ];
+      };
+
+      # CLI utilities
+      apps.${system} = {
+        home-manager = {
+          type = "app";
+          program = "${home-manager.packages.${system}.home-manager}/bin/home-manager";
+          meta.description = "Home Manager CLI tool";
+        };
+
+        rebuild = {
+          type = "app";
+          program = toString (nixpkgs.legacyPackages.${system}.writeShellScript "rebuild" ''
+            echo "Rebuilding NixOS configuration..."
+            sudo nixos-rebuild switch --flake .#nixos
+          '');
+          meta.description = "Rebuild NixOS system";
+        };
+
+        hm-switch = {
+          type = "app";
+          program = toString (nixpkgs.legacyPackages.${system}.writeShellScript "hm-switch" ''
+            echo "Switching Home Manager configuration..."
+            home-manager switch --flake .#mohammed
+          '');
+          meta.description = "Switch Home Manager configuration";
+        };
+      };
+
+      # Formatter
+      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-rfc-style;
+    };
 }

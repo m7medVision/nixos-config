@@ -12,7 +12,7 @@
     };
     tmp.cleanOnBoot = true;
     kernelPackages =
-      pkgs.linuxPackages_latest; # _zen, _hardened, _rt, _rt_latest, etc.
+      pkgs.linuxPackages_6_6; # Stable kernel for NVIDIA compatibility
 
     # Silent boot
     kernelParams = [
@@ -38,5 +38,8 @@
   };
 
   # To avoid systemd services hanging on shutdown
-  systemd.settings.Manager = { DefaultTimeoutStopSec = "10s"; };
+  systemd.extraConfig = ''
+    [Manager]
+    DefaultTimeoutStopSec=10s
+  '';
 }

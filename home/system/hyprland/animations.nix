@@ -1,5 +1,5 @@
 {config, ...}: let
-  animationSpeed = config.theme.animation-speed;
+  animationSpeed = config.theme.animation_speed;
 
   animationDuration =
     if animationSpeed == "slow"

@@ -6,15 +6,15 @@
   inputs,
   ...
 }: let
-  border-size = config.theme.border-size;
-  gaps-in = config.theme.gaps-in;
-  gaps-out = config.theme.gaps-out;
-  active-opacity = config.theme.active-opacity;
-  inactive-opacity = config.theme.inactive-opacity;
+  border_size = config.theme.border_size;
+  gaps_in = config.theme.gaps_in;
+  gaps_out = config.theme.gaps_out;
+  active_opacity = config.theme.active_opacity;
+  inactive_opacity = config.theme.inactive_opacity;
   rounding = config.theme.rounding;
   blur = config.theme.blur;
   keyboardLayout = config.var.keyboardLayout;
-  background = "rgb(" + config.lib.stylix.colors.base00 + ")";
+  background = config.theme.colors.hexToRgbFormat config.theme.colors.semantic.background;
 in {
   imports = [
     ./animations.nix
@@ -59,9 +59,7 @@ in {
         "--all"
       ]; # https://wiki.hyprland.org/Nix/Hyprland-on-Home-Manager/#programs-dont-work-in-systemd-services-but-do-on-the-terminal
     };
-    package = null;
-    portalPackage = null;
-
+    
     settings = {
       source = [ "~/.config/hypr/monitors.conf" ];
 
@@ -130,22 +128,22 @@ in {
       };
 
       general = {
-        gaps_in = 5;
-        gaps_out = 5;
-        border_size = 2;
-        "col.active_border" = lib.mkForce "rgb(fabd2f) rgb(282828) rgb(282828) rgb(fabd2f) 45deg";
-        "col.inactive_border" = lib.mkForce "rgb(3c3836) rgb(3c3836) rgb(3c3836) rgb(3c3836) 45deg";
+        gaps_in = gaps_in;
+        gaps_out = gaps_out;
+        border_size = border_size;
+        "col.active_border" = lib.mkForce "${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.active_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.background} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.background} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.active_border} 45deg";
+        "col.inactive_border" = lib.mkForce "${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} 45deg";
         resize_on_border = true;
         allow_tearing = false;
         layout = "dwindle";
       };
 
       decoration = {
-        rounding = 10;
-        active_opacity = 1.0;
-        inactive_opacity = 1.0;
+        rounding = rounding;
+        active_opacity = active_opacity;
+        inactive_opacity = inactive_opacity;
         blur = {
-          enabled = true;
+          enabled = blur;
           size = 3;
           passes = 3;
           new_optimizations = true;
