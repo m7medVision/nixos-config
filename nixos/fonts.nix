@@ -17,6 +17,12 @@
       noto-fonts-emoji
       openmoji-color
       twemoji-color-font
+      # Nerd Fonts
+      nerd-fonts.jetbrains-mono
+      nerd-fonts.fira-code
+      nerd-fonts.iosevka
+      nerd-fonts.hack
+      nerd-fonts.sauce-code-pro
       # Apple SF Arabic (from apple-fonts flake)
       inputs.apple-fonts.packages.${pkgs.system}.sf-arabic
     ];
