@@ -3,10 +3,12 @@
   config,
   lib,
   ...
-}: let
+}:
+let
   accent = "#89b4fa";
   background-alt = "#313244";
-in {
+in
+{
   programs.starship = {
     enable = true;
     settings = {
@@ -20,7 +22,9 @@ in {
         "$git_status"
         "$character"
       ];
-      directory = {style = accent;};
+      directory = {
+        style = accent;
+      };
 
       character = {
         success_symbol = "[❯](${accent})";

@@ -4,7 +4,8 @@
   pkgs,
   lib,
   ...
-}: {
+}:
+{
   # Kernel optimizations
   boot = {
     # Use latest available kernel
@@ -30,7 +31,7 @@
   };
 
   # File system optimizations
-  fileSystems = lib.mkDefault {};
+  fileSystems = lib.mkDefault { };
 
   # System performance settings
   systemd = {

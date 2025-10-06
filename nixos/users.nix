@@ -3,9 +3,11 @@
   config,
   pkgs,
   ...
-}: let
+}:
+let
   username = config.var.username;
-in {
+in
+{
   programs.zsh.enable = true;
 
   users = {
@@ -14,7 +16,10 @@ in {
     users.${username} = {
       isNormalUser = true;
       description = "${username} account";
-      extraGroups = ["networkmanager" "wheel"];
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+      ];
       ignoreShellProgramCheck = true;
     };
   };

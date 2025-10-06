@@ -4,7 +4,8 @@
   pkgs,
   lib,
   ...
-}: {
+}:
+{
   # Optimized home packages
   home.packages = with pkgs; [
     # Development optimization
@@ -77,7 +78,7 @@
         OnCalendar = "daily";
         Persistent = true;
       };
-      Install.WantedBy = ["timers.target"];
+      Install.WantedBy = [ "timers.target" ];
     };
 
     # Service cleanup for development processes
@@ -100,7 +101,7 @@
         OnCalendar = "hourly";
         Persistent = true;
       };
-      Install.WantedBy = ["timers.target"];
+      Install.WantedBy = [ "timers.target" ];
     };
   };
 

@@ -5,7 +5,8 @@
   lib,
   inputs,
   ...
-}: let
+}:
+let
   border_size = config.theme.border_size;
   gaps_in = config.theme.gaps_in;
   gaps_out = config.theme.gaps_out;
@@ -15,7 +16,8 @@
   blur = config.theme.blur;
   keyboardLayout = config.var.keyboardLayout;
   background = config.theme.colors.hexToRgbFormat config.theme.colors.semantic.background;
-in {
+in
+{
   imports = [
     ./animations.nix
     ./bindings.nix
@@ -59,7 +61,7 @@ in {
         "--all"
       ]; # https://wiki.hyprland.org/Nix/Hyprland-on-Home-Manager/#programs-dont-work-in-systemd-services-but-do-on-the-terminal
     };
-    
+
     settings = {
       source = [ "~/.config/hypr/monitors.conf" ];
 
@@ -77,9 +79,6 @@ in {
       exec-once = [
         "/usr/lib/polkit-kde-authentication-agent-1"
         "dunst"
-        "waybar"
-        "wl-paste --type text --watch cliphist store"
-        "wl-paste --type image --watch cliphist store"
         "hypridle"
         "hyprpm reload -n"
         "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
@@ -131,8 +130,10 @@ in {
         gaps_in = gaps_in;
         gaps_out = gaps_out;
         border_size = border_size;
-        "col.active_border" = lib.mkForce "${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.active_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.background} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.background} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.active_border} 45deg";
-        "col.inactive_border" = lib.mkForce "${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} 45deg";
+        "col.active_border" =
+          lib.mkForce "${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.active_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.background} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.background} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.active_border} 45deg";
+        "col.inactive_border" =
+          lib.mkForce "${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} ${config.theme.colors.hexToRgbFormat config.theme.colors.semantic.inactive_border} 45deg";
         resize_on_border = true;
         allow_tearing = false;
         layout = "dwindle";

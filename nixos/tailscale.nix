@@ -3,21 +3,23 @@
   config,
   inputs,
   ...
-}: let
+}:
+let
   username = config.var.username;
-in {
+in
+{
   security.sudo.extraRules = [
     {
-      users = [username];
+      users = [ username ];
       # Allow running Tailscale commands without a password
       commands = [
         {
           command = "/etc/profiles/per-user/${username}/bin/tailscale";
-          options = ["NOPASSWD"];
+          options = [ "NOPASSWD" ];
         }
         {
           command = "/run/current-system/sw/bin/tailscale";
-          options = ["NOPASSWD"];
+          options = [ "NOPASSWD" ];
         }
       ];
     }
@@ -30,7 +32,7 @@ in {
   };
 
   networking.firewall = {
-    trustedInterfaces = ["tailscale0"];
+    trustedInterfaces = [ "tailscale0" ];
     # required to connect to Tailscale exit nodes
     checkReversePath = "loose";
   };

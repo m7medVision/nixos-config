@@ -1,5 +1,6 @@
 # Hyprpaper is used to set the wallpaper on the system
-{lib, ...}: {
+{ lib, ... }:
+{
   # The wallpaper is set by stylix
   services.hyprpaper = {
     enable = true;
@@ -15,6 +16,5 @@
       ];
     };
   };
-  systemd.user.services.hyprpaper.Unit.After =
-    lib.mkForce "graphical-session.target";
+  systemd.user.services.hyprpaper.Unit.After = lib.mkForce "graphical-session.target";
 }

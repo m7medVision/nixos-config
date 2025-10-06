@@ -6,7 +6,8 @@
 #- - `brightness-down` decreases the brightness by 5%.
 #- - `brightness-set [value]` sets the brightness to the given value.
 #- - `brightness-change [up|down] [value]` increases or decreases the brightness by the given value.
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   increments = "5";
 
   brightness-change = pkgs.writeShellScriptBin "brightness-change" ''
@@ -25,7 +26,8 @@
   brightness-down = pkgs.writeShellScriptBin "brightness-down" ''
     brightness-change down ${increments}
   '';
-in {
+in
+{
   home.packages = [
     pkgs.brightnessctl
     brightness-change

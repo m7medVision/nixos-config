@@ -5,7 +5,8 @@
 #- - `caffeine-status` - Check if hypridle is running. (0/1)
 #- - `caffeine-status-icon` - Check if hypridle is running. (icon)
 #- - `caffeine` - Toggle hypridle.
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   caffeine-status = pkgs.writeShellScriptBin "caffeine-status" ''
     [[ $(pidof "hypridle") ]] && echo "0" || echo "1"
   '';
@@ -23,4 +24,11 @@
       ${pkgs.swayosd}/bin/swayosd-client --custom-message="Caffeine Off" --custom-icon="emblem-default"
     fi
   '';
-in {home.packages = [caffeine-status caffeine caffeine-status-icon];}
+in
+{
+  home.packages = [
+    caffeine-status
+    caffeine
+    caffeine-status-icon
+  ];
+}

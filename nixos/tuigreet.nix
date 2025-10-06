@@ -1,6 +1,7 @@
 # TUIGreet is a display manager.
 # Legacy, I'm now using SDDM
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   services.greetd = {
     enable = true;
     settings = {
@@ -11,7 +12,7 @@
     };
   };
 
-  environment.systemPackages = with pkgs; [greetd.tuigreet];
+  environment.systemPackages = with pkgs; [ greetd.tuigreet ];
 
   # this is a life saver.
   # literally no documentation about this anywhere.

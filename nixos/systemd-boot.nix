@@ -1,5 +1,6 @@
 # Systemd-boot configuration for NixOS
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   boot = {
     bootspec.enable = true;
     loader = {
@@ -11,8 +12,7 @@
       };
     };
     tmp.cleanOnBoot = true;
-    kernelPackages =
-      pkgs.linuxPackages_6_6; # Stable kernel for NVIDIA compatibility
+    kernelPackages = pkgs.linuxPackages_6_6; # Stable kernel for NVIDIA compatibility
 
     # Silent boot
     kernelParams = [

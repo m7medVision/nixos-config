@@ -5,10 +5,14 @@ let
       serif = {
         name = "Noto Serif";
         family = "Noto Serif";
-        sizes = { desktop = 12; };
+        sizes = {
+          desktop = 12;
+        };
       };
       sansSerif = "Noto Sans";
-      sizes = { desktop = 12; };
+      sizes = {
+        desktop = 12;
+      };
     };
     colors = {
       base00 = "282828";
@@ -28,10 +32,13 @@ in
   };
 
   config = {
-    stylix = lib.mkDefault (defaultStylix // {
-      enable = true;
-      homeManagerIntegration.autoImport = true;
-    });
+    stylix = lib.mkDefault (
+      defaultStylix
+      // {
+        enable = true;
+        homeManagerIntegration.autoImport = true;
+      }
+    );
     lib = {
       stylix = lib.mkForce defaultStylix;
     };

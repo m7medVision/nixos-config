@@ -1,5 +1,6 @@
 # Fuzzel is a Wayland-native application launcher
-{ config, lib, ... }: {
+{ config, lib, ... }:
+{
   programs.fuzzel = {
     enable = true;
     settings = lib.mkForce {

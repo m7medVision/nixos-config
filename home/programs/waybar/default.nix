@@ -4,7 +4,8 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   # Scripts
   praytimeScript = pkgs.writeShellScriptBin "praytime.sh" ''
     #!/bin/bash
@@ -77,7 +78,8 @@
             ;;
     esac
   '';
-in {
+in
+{
   programs.waybar = {
     enable = true;
     package = pkgs.waybar;
@@ -97,7 +99,6 @@ in {
           "clock"
           "hyprland/workspaces"
         ];
-        modules-center = ["custom/praytime"];
         modules-right = [
           "tray"
           "network"
@@ -105,7 +106,6 @@ in {
           "backlight"
           "pulseaudio"
           "pulseaudio#microphone"
-          "custom/pomodoro"
         ];
 
         "custom/weather" = {
@@ -171,7 +171,11 @@ in {
         backlight = {
           device = "intel_backlight";
           format = "{icon} {percent}%";
-          "format-icons" = ["󰃞" "󰃟" "󰃠"];
+          "format-icons" = [
+            "󰃞"
+            "󰃟"
+            "󰃠"
+          ];
           "on-scroll-up" = "brightnessctl set 1%+";
           "on-scroll-down" = "brightnessctl set 1%-";
           "min-length" = 6;
@@ -187,7 +191,19 @@ in {
           "format-charging" = " {capacity}%";
           "format-plugged" = " {capacity}%";
           "format-alt" = "{time} {icon}";
-          "format-icons" = ["󰂃" "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹"];
+          "format-icons" = [
+            "󰂃"
+            "󰁺"
+            "󰁻"
+            "󰁼"
+            "󰁽"
+            "󰁾"
+            "󰁿"
+            "󰂀"
+            "󰂁"
+            "󰂂"
+            "󰁹"
+          ];
         };
 
         pulseaudio = {
@@ -205,7 +221,12 @@ in {
             phone = "";
             portable = "";
             car = "";
-            default = ["" "" "" ""];
+            default = [
+              ""
+              ""
+              ""
+              ""
+            ];
           };
         };
 
@@ -223,11 +244,13 @@ in {
           tooltip = true;
           "format-wifi" = "  {essid}";
           "format-ethernet" = "󰈀 ";
-          "tooltip-format" = "Network: <big><b>{essid}</b></big>\nSignal strength: <b>{signaldBm}dBm ({signalStrength}%)</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>";
+          "tooltip-format" =
+            "Network: <big><b>{essid}</b></big>\nSignal strength: <b>{signaldBm}dBm ({signalStrength}%)</b>\nFrequency: <b>{frequency}MHz</b>\nInterface: <b>{ifname}</b>\nIP: <b>{ipaddr}/{cidr}</b>\nGateway: <b>{gwaddr}</b>\nNetmask: <b>{netmask}</b>";
           "format-linked" = "󰈀 {ifname} (No IP)";
           "format-disconnected" = "󰖪 ";
           "tooltip-format-disconnected" = "Disconnected";
-          "format-alt" = "<span foreground='#99ffdd'> {bandwidthDownBytes}</span> <span foreground='#ffcc66'> {bandwidthUpBytes}</span>";
+          "format-alt" =
+            "<span foreground='#99ffdd'> {bandwidthDownBytes}</span> <span foreground='#ffcc66'> {bandwidthUpBytes}</span>";
           interval = 2;
         };
       };

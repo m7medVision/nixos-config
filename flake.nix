@@ -15,6 +15,7 @@
       url = "github:Duckonaut/split-monitor-workspaces";
       inputs.hyprland.follows = "hyprland";
     };
+    vicinae.url = "github:vicinaehq/vicinae";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-25.05";
@@ -23,11 +24,12 @@
   };
 
   outputs =
-    inputs @ {
+    inputs@{
       nixpkgs,
       nixpkgs-stable,
       home-manager,
       stylix,
+      vicinae,
       ...
     }:
     let
@@ -35,7 +37,8 @@
       lib = nixpkgs-stable.lib;
 
       # Helper function to generate system configurations
-      mkSystem = hostname: extraModules:
+      mkSystem =
+        hostname: extraModules:
         nixpkgs-stable.lib.nixosSystem {
           inherit system;
           modules = [
@@ -51,17 +54,20 @@
                 useUserPackages = true;
                 extraSpecialArgs = { inherit inputs; };
                 users.mohammed = import ./hosts/${hostname}/home.nix;
+                sharedModules = [ vicinae.homeManagerModules.default ];
               };
             }
             ./hosts/${hostname}/configuration.nix
-          ] ++ extraModules;
+          ]
+          ++ extraModules;
         };
 
       # Helper function to generate home configurations (standalone)
-      mkHome = hostname: extraModules:
+      mkHome =
+        hostname: extraModules:
         home-manager.lib.homeManagerConfiguration {
           pkgs = inputs.nixpkgs-stable.legacyPackages.${system};
-          extraSpecialArgs = { inherit inputs; };
+          extraSpecialArgs = { inherit inputs system; };
           modules = [
             {
               nixpkgs.config.allowUnfree = true;
@@ -72,10 +78,13 @@
               };
             }
             ./hosts/${hostname}/home.nix
-          ] ++ extraModules;
+            inputs.vicinae.homeManagerModules.default
+          ]
+          ++ extraModules;
         };
 
-    in {
+    in
+    {
       # System configurations
       nixosConfigurations = {
         nixos = mkSystem "laptop" [
@@ -97,6 +106,9 @@
           nixfmt-rfc-style
           statix
           deadnix
+          nh
+          nix-inspect
+
         ];
       };
 
@@ -110,19 +122,23 @@
 
         rebuild = {
           type = "app";
-          program = toString (nixpkgs.legacyPackages.${system}.writeShellScript "rebuild" ''
-            echo "Rebuilding NixOS configuration..."
-            sudo nixos-rebuild switch --flake .#nixos
-          '');
+          program = toString (
+            nixpkgs.legacyPackages.${system}.writeShellScript "rebuild" ''
+              echo "Rebuilding NixOS configuration..."
+              sudo nixos-rebuild switch --flake .#nixos
+            ''
+          );
           meta.description = "Rebuild NixOS system";
         };
 
         hm-switch = {
           type = "app";
-          program = toString (nixpkgs.legacyPackages.${system}.writeShellScript "hm-switch" ''
-            echo "Switching Home Manager configuration..."
-            home-manager switch --flake .#mohammed
-          '');
+          program = toString (
+            nixpkgs.legacyPackages.${system}.writeShellScript "hm-switch" ''
+              echo "Switching Home Manager configuration..."
+              home-manager switch --flake .#mohammed
+            ''
+          );
           meta.description = "Switch Home Manager configuration";
         };
       };

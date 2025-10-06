@@ -2,7 +2,8 @@
   config,
   lib,
   ...
-}: {
+}:
+{
   imports = [
     # Choose your theme here:
     ../../themes/gruvbox.nix
@@ -11,12 +12,9 @@
   config.var = {
     hostname = "nixos";
     username = "mohammed";
-    configDirectory =
-      "/home/"
-      + config.var.username
-      + "/.config/nixos";
+    configDirectory = "/home/" + config.var.username + "/.config/nixos";
 
-     keyboardLayout = "us";
+    keyboardLayout = "us";
 
     location = "Muscat";
     timeZone = "Asia/Muscat";
@@ -36,7 +34,7 @@
   options = {
     var = lib.mkOption {
       type = lib.types.attrs;
-      default = {};
+      default = { };
     };
   };
 }

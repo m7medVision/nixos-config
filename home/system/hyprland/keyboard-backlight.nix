@@ -4,7 +4,8 @@
   pkgs,
   config,
   ...
-}: let
+}:
+let
   keyboard-backlight = pkgs.writeShellScriptBin "keyboard-backlight" ''
     function set_keyboard_backlight {
       local color=$1
@@ -35,4 +36,7 @@
   '';
 
   command = "bash ${keyboard-backlight}/bin/keyboard-backlight &";
-in {wayland.windowManager.hyprland.settings.exec-once = [command];}
+in
+{
+  wayland.windowManager.hyprland.settings.exec-once = [ command ];
+}

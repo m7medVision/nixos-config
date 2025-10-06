@@ -2,22 +2,25 @@
 { lib }:
 let
   # Convert hex color to RGB components
-  hexToRgb = hex: let
-    # Remove # if present
-    cleanHex = lib.removePrefix "#" hex;
-    # Convert hex to decimal
-    hexToDec = h: lib.toIntBase16 h;
-    r = hexToDec (builtins.substring 0 2 cleanHex);
-    g = hexToDec (builtins.substring 2 2 cleanHex);
-    b = hexToDec (builtins.substring 4 2 cleanHex);
-  in "${toString r},${toString g},${toString b}";
-  
+  hexToRgb =
+    hex:
+    let
+      # Remove # if present
+      cleanHex = lib.removePrefix "#" hex;
+      # Convert hex to decimal
+      hexToDec = h: lib.toIntBase16 h;
+      r = hexToDec (builtins.substring 0 2 cleanHex);
+      g = hexToDec (builtins.substring 2 2 cleanHex);
+      b = hexToDec (builtins.substring 4 2 cleanHex);
+    in
+    "${toString r},${toString g},${toString b}";
+
   # Convert hex color to RGB format for Hyprland
   hexToRgbFormat = hex: "rgb(${hexToRgb hex})";
 in
 {
   inherit hexToRgb hexToRgbFormat;
-  
+
   # Generate kitty color configuration from theme colors
   kittyColors = colors: {
     foreground = colors.semantic.foreground;
@@ -43,7 +46,7 @@ in
     cursor = colors.semantic.cursor;
     cursor_text_color = colors.semantic.cursor_text;
   };
-  
+
   # Generate fuzzel color configuration
   fuzzelColors = colors: {
     background = "${colors.semantic.background}ff";
@@ -53,7 +56,7 @@ in
     selection-text = "${colors.semantic.foreground}ff";
     border = "${colors.semantic.active_border}ff";
   };
-  
+
   # Generate waybar color configuration
   waybarColors = colors: {
     background = colors.semantic.background;
@@ -66,13 +69,13 @@ in
     info = colors.semantic.info;
     success = colors.semantic.success;
   };
-  
+
   # Generate hyprland border colors
   hyprlandBorders = colors: {
     active_border = colors.semantic.active_border;
     inactive_border = colors.semantic.inactive_border;
   };
-  
+
   # Generate CSS variables for web-based applications
   cssVariables = colors: {
     "--bg-primary" = colors.semantic.background;

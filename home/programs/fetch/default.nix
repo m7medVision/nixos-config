@@ -1,3 +1,4 @@
-{pkgs, ...}: {
-  home.packages = with pkgs; [neofetch];
+{ pkgs, ... }:
+{
+  home.packages = with pkgs; [ neofetch ];
 }

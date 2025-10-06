@@ -3,12 +3,13 @@
   pkgs,
   config,
   ...
-}: {
+}:
+{
   imports = [
     ../../lib/colors.nix
     ../../lib/theme-utils.nix
   ];
-  
+
   options.theme = lib.mkOption {
     type = lib.types.attrs;
     default = {
@@ -21,8 +22,7 @@
       border-size = 3;
       animation-speed = "fast"; # "fast" | "medium" | "slow"
       fetch = "none"; # "nerdfetch" | "neofetch" | "pfetch" | "none"
-      textColorOnWallpaper =
-        config.lib.stylix.colors.base01; # Color of the text displayed on the wallpaper (Lockscreen, display manager, ...)
+      textColorOnWallpaper = config.lib.stylix.colors.base01; # Color of the text displayed on the wallpaper (Lockscreen, display manager, ...)
 
       bar = {
         # Hyprpanel

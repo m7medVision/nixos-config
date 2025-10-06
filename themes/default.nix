@@ -6,7 +6,7 @@ let
 in
 {
   inherit colors theme-utils;
-  
+
   # Enhanced theme library
   theme = colors // theme-utils;
 }

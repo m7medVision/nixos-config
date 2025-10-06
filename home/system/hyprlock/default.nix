@@ -3,7 +3,8 @@
 let
   foreground = "rgba(255, 255, 255, 0.9)";
   font = "Noto Sans";
-in {
+in
+{
   programs.hyprlock = {
     enable = true;
     settings = {
@@ -12,7 +13,9 @@ in {
         hide_cursor = true;
       };
 
-      background = { brightness = 0.7172; };
+      background = {
+        brightness = 0.7172;
+      };
 
       label = [
         {

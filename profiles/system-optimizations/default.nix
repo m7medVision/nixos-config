@@ -4,7 +4,8 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   # Enhanced binary cache configuration
   nix.settings = {
     # Additional binary caches for faster builds

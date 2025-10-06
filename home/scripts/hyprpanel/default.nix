@@ -6,7 +6,8 @@
 #- - `hyprpanel-show` - Show hyprpanel.
 #- - `hyprpanel-hide` - Hide hyprpanel.
 #- - `hyprpanel-reload` - Reload hyprpanel.
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   hyprpanel-toggle = pkgs.writeShellScriptBin "hyprpanel-toggle" ''
     hyprpanel toggleWindow bar-0
     hyprpanel toggleWindow bar-1
@@ -40,6 +41,12 @@
     [ $(pgrep "hyprpanel") ] && pkill hyprpanel
     hyprctl dispatch exec hyprpanel
   '';
-in {
-  home.packages = [hyprpanel-toggle hyprpanel-reload hyprpanel-hide hyprpanel-show];
+in
+{
+  home.packages = [
+    hyprpanel-toggle
+    hyprpanel-reload
+    hyprpanel-hide
+    hyprpanel-show
+  ];
 }

@@ -4,13 +4,20 @@
   lib,
   config,
   ...
-}: let
+}:
+let
   fetch = config.theme.fetch; # neofetch, nerdfetch, pfetch
-in {
-  home.packages = with pkgs; [bat ripgrep tldr sesh];
+in
+{
+  home.packages = with pkgs; [
+    bat
+    ripgrep
+    tldr
+    sesh
+  ];
 
   # Add go binaries to the PATH
-  home.sessionPath = ["$HOME/go/bin"];
+  home.sessionPath = [ "$HOME/go/bin" ];
 
   programs.zsh = {
     enable = true;
@@ -18,7 +25,14 @@ in {
     autosuggestion.enable = true;
     syntaxHighlighting = {
       enable = true;
-      highlighters = ["main" "brackets" "pattern" "regexp" "root" "line"];
+      highlighters = [
+        "main"
+        "brackets"
+        "pattern"
+        "regexp"
+        "root"
+        "line"
+      ];
     };
     historySubstringSearch.enable = true;
 
@@ -28,10 +42,8 @@ in {
       size = 10000;
     };
 
-    profileExtra = lib.optionalString (config.home.sessionPath != []) ''
-      export PATH="$PATH''${PATH:+:}${
-        lib.concatStringsSep ":" config.home.sessionPath
-      }"
+    profileExtra = lib.optionalString (config.home.sessionPath != [ ]) ''
+      export PATH="$PATH''${PATH:+:}${lib.concatStringsSep ":" config.home.sessionPath}"
     '';
 
     shellAliases = {
@@ -80,13 +92,14 @@ in {
       ''
         bindkey -e
         ${
-          if fetch == "neofetch"
-          then pkgs.neofetch + "/bin/neofetch"
-          else if fetch == "nerdfetch"
-          then "nerdfetch"
-          else if fetch == "pfetch"
-          then "echo; ${pkgs.pfetch}/bin/pfetch"
-          else ""
+          if fetch == "neofetch" then
+            pkgs.neofetch + "/bin/neofetch"
+          else if fetch == "nerdfetch" then
+            "nerdfetch"
+          else if fetch == "pfetch" then
+            "echo; ${pkgs.pfetch}/bin/pfetch"
+          else
+            ""
         }
 
         function sesh-sessions() {

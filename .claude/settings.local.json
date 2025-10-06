@@ -11,9 +11,22 @@
       "Bash(nix flake metadata:*)",
       "Bash(nix flake update:*)",
       "Read(//nix/store/**)",
-      "Bash(xargs:*)"
+      "Bash(xargs:*)",
+      "Bash(nix repl:*)",
+      "Bash(nix eval:*)",
+      "mcp__reddit-mcp-buddy__search_reddit",
+      "mcp__reddit-mcp-buddy__get_post_details",
+      "mcp__puppeteer__puppeteer_navigate",
+      "Bash(journalctl:*)",
+      "Bash(rm:*)",
+      "Bash(mkdir:*)",
+      "Bash(sudo:*)",
+      "Bash(nix-prefetch-fetchgit:*)"
     ],
     "deny": [],
-    "ask": []
+    "ask": [],
+    "additionalDirectories": [
+      "/home/mohammed/.cache/nix/tarball-cache"
+    ]
   }
 }

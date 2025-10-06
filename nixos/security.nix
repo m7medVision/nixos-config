@@ -4,20 +4,22 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   username = config.var.username;
-in {
+in
+{
   # Enable sudo with password for security
   security.sudo = {
     enable = true;
     wheelNeedsPassword = lib.mkDefault true; # Require password for wheel group
     extraRules = [
       {
-        users = [username];
+        users = [ username ];
         commands = [
           {
             command = "/run/current-system/sw/bin/nixos-rebuild";
-            options = ["NOPASSWD"];
+            options = [ "NOPASSWD" ];
           }
         ];
       }
@@ -27,10 +29,10 @@ in {
   # Firewall configuration
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [];
-    allowedUDPPorts = [];
+    allowedTCPPorts = [ ];
+    allowedUDPPorts = [ ];
     # Allow tailscale if needed
-    trustedInterfaces = ["tailscale0"];
+    trustedInterfaces = [ "tailscale0" ];
   };
 
   # Security hardening

@@ -4,9 +4,9 @@
   inputs,
   lib,
   ...
-}: {
+}:
+{
   home.enableNixpkgsReleaseCheck = false;
-
 
   imports = [
     ./variables.nix
@@ -79,6 +79,10 @@
 
       # Development environment
       vscode
+
+      # Nix utilities
+      nh
+
     ];
 
     # External configuration
@@ -94,7 +98,6 @@
   # Home Manager
   programs = {
     home-manager.enable = true;
-
 
     bash = {
       enable = true;
@@ -127,6 +130,12 @@
     XDG_STATE_HOME = "$HOME/.local/state";
   };
 
+  # Vicinae launcher with built-in clipboard management
+  services.vicinae = {
+    enable = true;
+    autoStart = true;
+  };
+  
   # User services
   systemd.user = {
     services = {
@@ -146,13 +155,13 @@
       dunst = {
         Unit = {
           Description = "Dunst notification daemon";
-          PartOf = ["graphical-session.target"];
+          PartOf = [ "graphical-session.target" ];
         };
         Service = {
           ExecStart = "${pkgs.dunst}/bin/dunst";
           Restart = "on-failure";
         };
-        Install.WantedBy = ["graphical-session.target"];
+        Install.WantedBy = [ "graphical-session.target" ];
       };
     };
 
@@ -165,7 +174,7 @@
           OnCalendar = "weekly";
           Persistent = true;
         };
-        Install.WantedBy = ["timers.target"];
+        Install.WantedBy = [ "timers.target" ];
       };
     };
   };

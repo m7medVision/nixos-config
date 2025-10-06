@@ -1,5 +1,6 @@
 # Kitty is a fast, featureful, GPU based terminal emulator
-{ config, lib, ... }: {
+{ config, lib, ... }:
+{
   programs.kitty = {
     enable = true;
     keybindings = {
@@ -28,7 +29,8 @@
       open_url_with = "default";
       allow_remote_control = "yes";
       listen_on = "unix:/tmp/mykitty";
-    } // config.theme.colors.kittyColors config.theme.colors;
+    }
+    // config.theme.colors.kittyColors config.theme.colors;
   };
 
   xdg.configFile = {
